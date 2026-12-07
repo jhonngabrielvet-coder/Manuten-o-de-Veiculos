@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ManutVeículos - Controle de Manutenção de Veículos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tela de login e cadastro -->
+  <main id="auth" class="auth" hidden>
+    <section class="auth-card">
+      <div class="brand">Manut<span>Veículos</span></div>
+      <p class="muted">Controle as manutenções dos seus veículos em um só lugar.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab">Entrar</button>
+        <button class="tab" data-tab="register" role="tab">Criar conta</button>
+      </div>
+      <form id="form-login" class="stack">
+        <label>E-mail<input name="email" type="email" required autocomplete="username" placeholder="voce@email.com"></label>
+        <label>Senha<input name="password" type="password" required autocomplete="current-password" placeholder="Sua senha"></label>
+        <p class="form-error" role="alert"></p>
+        <button class="btn primary" type="submit">Entrar</button>
+      </form>
+      <form id="form-register" class="stack" hidden>
+        <label>Nome<input name="name" required autocomplete="name" placeholder="Seu nome"></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="username" placeholder="voce@email.com"></label>
+        <label>Senha<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></label>
+        <p class="form-error" role="alert"></p>
+        <button class="btn primary" type="submit">Criar conta</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Aplicação -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">Manut<span>Veículos</span></div>
+      <nav id="nav">
+        <a href="#painel" data-view="painel">Painel</a>
+        <a href="#veiculos" data-view="veiculos">Veículos</a>
+        <a href="#manutencoes" data-view="manutencoes">Manutenções</a>
+        <a href="#programacao" data-view="programacao">Programação</a>
+        <a href="#relatorio" data-view="relatorio">Relatório de gastos</a>
+        <a href="#tipos" data-view="tipos">Tipos de manutenção</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="user-name" class="muted"></div>
+        <button class="btn ghost" id="btn-logout">Sair</button>
+      </div>
+    </aside>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+
+  <dialog id="modal"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
